@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detetive da Segurança Digital — Clube de Detetives Digitais</title>
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS DE TEMA E PALETA OFFLINE (CLUBE DE DETETIVES DIGITAIS)
+       ========================================================================== */
+    :root {
+      --font-scale: 1;
+      --bg-page: #F4F7FB;
+      --bg-surface: #FFFFFF;
+      --bg-soft: #EAF1F8;
+      --bg-accent-soft: #FFF6E6;
+      --text-primary: #162B3C;
+      --text-secondary: #3B5266;
+      --border-color: #DCE5F0;
+
+      --brand-primary: #1B4965;
+      --brand-primary-hover: #14384E;
+      --brand-light: #3D80A8;
+      --brand-light-hover: #2F6B8F;
+
+      --signal-green: #1F7A54;
+      --signal-green-bg: #EBF7F1;
+      --signal-yellow: #D98218;
+      --signal-yellow-bg: #FFF5E6;
+      --signal-red: #C03939;
+      --signal-red-bg: #FDF0F0;
+
+      --focus-ring: #D98218;
+      --shadow-sm: 0 2px 8px rgba(27, 73, 101, 0.07);
+      --shadow-md: 0 10px 26px rgba(27, 73, 101, 0.11);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    /* Modo Alto Contraste completo (fundo escuro, texto branco/amarelo, bordas nítidas) */
+    body.high-contrast {
+      --bg-page: #000000;
+      --bg-surface: #111111;
+      --bg-soft: #1B1B1B;
+      --bg-accent-soft: #1B1B1B;
+      --text-primary: #FFFFFF;
+      --text-secondary: #F5F5F5;
+      --border-color: #FFD60A;
+
+      --brand-primary: #FFD60A;
+      --brand-primary-hover: #FFE566;
+      --brand-light: #FFD60A;
+      --brand-light-hover: #FFE566;
+
+      --signal-green: #4ADE80;
+      --signal-green-bg: #052E16;
+      --signal-yellow: #FFD60A;
+      --signal-yellow-bg: #2B2100;
+      --signal-red: #FF6B6B;
+      --signal-red-bg: #360707;
+
+      --focus-ring: #FFFFFF;
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    /* ==========================================================================
+       2. BASE, TIPOGRAFIA OFFLINE E REDUCED MOTION
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Trebuchet MS', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ==========================================================================
+       3. BARRA FIXA SUPERIOR DE ACESSIBILIDADE E NAVEGAÇÃO
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: var(--bg-surface);
+      border-bottom: 2px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .top-bar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--brand-primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.2rem 0.35rem;
+      border-radius: 8px;
+    }
+
+    body.high-contrast .brand-mini {
+      color: #FFD60A;
+    }
+
+    .a11y-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .a11y-btn {
+      appearance: none;
+      background-color: var(--bg-soft);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.35rem 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-height: 36px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .a11y-btn:hover {
+      background-color: var(--border-color);
+    }
+
+    .a11y-btn:active {
+      transform: scale(0.97);
+    }
+
+    .a11y-btn[aria-pressed="true"] {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+      border-color: var(--brand-primary);
+    }
+
+    body.high-contrast .a11y-btn {
+      background-color: #1B1B1B;
+      color: #FFFFFF;
+      border-color: #FFD60A;
+    }
+
+    body.high-contrast .a11y-btn[aria-pressed="true"],
+    body.high-contrast .a11y-btn:hover {
+      background-color: #FFD60A;
+      color: #000000;
+    }
+
+    /* ==========================================================================
+       4. ESTRUTURA PRINCIPAL E CARTÕES DE TELA
+       ========================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 2.5rem;
+    }
+
+    .screen {
+      display: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    h1 { font-size: 1.95rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.15rem; }
+
+    p {
+      margin-top: 0;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       5. BOTÕES PADRÃO
+       ========================================================================== */
+    .btn {
+      appearance: none;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 0.8rem 1.35rem;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 46px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-primary-hover);
+    }
+
+    .btn-light {
+      background-color: var(--brand-light);
+      color: #FFFFFF;
+    }
+
+    .btn-light:hover {
+      background-color: var(--brand-light-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-soft);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border-color);
+    }
+
+    .btn-success {
+      background-color: var(--signal-green);
+      color: #FFFFFF;
+    }
+
+    .btn-success:hover {
+      filter: brightness(0.92);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--signal-red-bg);
+      color: var(--signal-red);
+      border-color: var(--signal-red);
+    }
+
+    body.high-contrast .btn-primary,
+    body.high-contrast .btn-light,
+    body.high-contrast .btn-success {
+      background-color: #FFD60A;
+      color: #000000;
+      border-color: #FFD60A;
+    }
+
+    body.high-contrast .btn-secondary {
+      background-color: #1B1B1B;
+      color: #FFFFFF;
+      border-color: #FFD60A;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .actions-center {
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       6. TELA 1 — ABERTURA, AVATAR E APELIDO SEGURO
+       ========================================================================== */
+    .hero-top {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 0.5rem;
+    }
+
+    .objective-banner {
+      background-color: var(--bg-accent-soft);
+      border: 2px solid var(--signal-yellow);
+      border-left-width: 6px;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.15rem;
+      text-align: left;
+      color: var(--text-primary);
+      font-weight: 600;
+      margin: 0.75rem auto 0;
+    }
+
+    .profile-box {
+      background-color: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .privacy-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--signal-green-bg);
+      color: var(--signal-green);
+      border: 1.5px solid var(--signal-green);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 0.65rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .avatar-btn {
+      appearance: none;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.4rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .avatar-btn:hover {
+      border-color: var(--brand-light);
+      transform: translateY(-2px);
+    }
+
+    .avatar-btn[aria-pressed="true"] {
+      border-color: var(--brand-primary);
+      background-color: #DCEAF6;
+      box-shadow: 0 0 0 2px var(--brand-primary);
+    }
+
+    body.high-contrast .avatar-btn[aria-pressed="true"] {
+      background-color: #FFD60A;
+      color: #000000;
+      border-color: #FFD60A;
+    }
+
+    .nickname-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 1rem;
+    }
+
+    .nickname-display {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+    }
+
+    body.high-contrast .nickname-display {
+      color: #FFD60A;
+    }
+
+    /* ==========================================================================
+       7. BADGES DO SEMÁFORO (FORMA + ÍCONE + TEXTO)
+       ========================================================================== */
+    .signal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 2px solid transparent;
+    }
+
+    .signal-badge.verde {
+      background-color: var(--signal-green-bg);
+      color: var(--signal-green);
+      border-color: var(--signal-green);
+    }
+
+    .signal-badge.amarelo {
+      background-color: var(--signal-yellow-bg);
+      color: var(--signal-yellow);
+      border-color: var(--signal-yellow);
+    }
+
+    .signal-badge.vermelho {
+      background-color: var(--signal-red-bg);
+      color: var(--signal-red);
+      border-color: var(--signal-red);
+    }
+
+    /* ==========================================================================
+       8. TELA 2 — GUIA RÁPIDO (SEMÁFORO)
+       ========================================================================== */
+    .traffic-grid {
+      display: grid;
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+
+    .traffic-card {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 1rem;
+      align-items: center;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.15rem;
+      border: 2px solid var(--border-color);
+    }
+
+    .traffic-card.verde {
+      background-color: var(--signal-green-bg);
+      border-color: var(--signal-green);
+    }
+
+    .traffic-card.amarelo {
+      background-color: var(--signal-yellow-bg);
+      border-color: var(--signal-yellow);
+    }
+
+    .traffic-card.vermelho {
+      background-color: var(--signal-red-bg);
+      border-color: var(--signal-red);
+    }
+
+    .trust-box {
+      background-color: var(--bg-soft);
+      border: 2px solid var(--brand-light);
+      border-left-width: 6px;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       9. TELA 3 — MAPA DAS 6 MISSÕES + DESAFIO FINAL
+       ========================================================================== */
+    .map-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .detective-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem 0.3rem 0.4rem;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    .global-progress-box {
+      background-color: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--brand-primary);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    body.high-contrast .progress-fill {
+      background-color: #FFD60A;
+    }
+
+    .missions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .mission-card {
+      appearance: none;
+      text-align: left;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mission-card:hover {
+      border-color: var(--brand-light);
+      transform: translateY(-2px);
+    }
+
+    .mission-card.done {
+      border-color: var(--signal-green);
+      background-color: var(--signal-green-bg);
+    }
+
+    .mission-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 0.5rem;
+    }
+
+    .mission-num {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-light);
+    }
+
+    body.high-contrast .mission-num {
+      color: #FFD60A;
+    }
+
+    .mission-status-pill {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-color);
+    }
+
+    .mission-card.done .mission-status-pill {
+      background-color: var(--signal-green);
+      color: #FFFFFF;
+      border-color: var(--signal-green);
+    }
+
+    .challenge-card {
+      margin-top: 1.1rem;
+      width: 100%;
+      background-color: var(--bg-accent-soft);
+      border: 2px solid var(--signal-yellow);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* ==========================================================================
+       10. TELA 4 — MISSÃO (AÇÃO + FEEDBACK EM 3 PASSOS)
+       ========================================================================== */
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .case-pill {
+      display: inline-block;
+      background-color: var(--brand-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    body.high-contrast .case-pill {
+      background-color: #FFD60A;
+      color: #000000;
+    }
+
+    .case-box {
+      background-color: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      margin: 0.9rem 0 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .case-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0;
+      flex: 1 1 280px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .option-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      min-height: 54px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--brand-primary);
+      background-color: var(--bg-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: var(--bg-soft);
+      border: 2px solid var(--border-color);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .option-btn.opt-correct {
+      background-color: var(--signal-green-bg);
+      border-color: var(--signal-green);
+      color: var(--signal-green);
+    }
+
+    .option-btn.opt-retry {
+      background-color: var(--signal-yellow-bg);
+      border-color: var(--signal-yellow);
+      color: var(--signal-yellow);
+    }
+
+    /* Painel acolhedor de segunda tentativa */
+    .retry-panel {
+      display: none;
+      margin-top: 1.15rem;
+      background-color: var(--signal-yellow-bg);
+      border: 2px solid var(--signal-yellow);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .retry-panel.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    /* Painel de Feedback em 3 passos */
+    .feedback-panel {
+      display: none;
+      margin-top: 1.15rem;
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      border: 2px solid var(--border-color);
+      background-color: var(--bg-soft);
+    }
+
+    .feedback-panel.visible {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-panel.verde {
+      background-color: var(--signal-green-bg);
+      border-color: var(--signal-green);
+    }
+
+    .feedback-panel.amarelo {
+      background-color: var(--signal-yellow-bg);
+      border-color: var(--signal-yellow);
+    }
+
+    .feedback-panel.vermelho {
+      background-color: var(--signal-red-bg);
+      border-color: var(--signal-red);
+    }
+
+    .feedback-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0.85rem 0 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .feedback-steps li {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       11. TELA 5 — CONCLUSÃO DA MISSÃO E CERTIFICADO DE CONQUISTAS
+       ========================================================================== */
+    .center-hero {
+      text-align: center;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 1.25rem;
+    }
+
+    .certificate-card {
+      background-color: var(--bg-accent-soft);
+      border: 3px solid var(--brand-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin: 1rem 0;
+    }
+
+    .badge-tile {
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.6rem;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0.65;
+    }
+
+    .badge-tile.earned {
+      opacity: 1;
+      border-color: var(--signal-green);
+      background-color: var(--signal-green-bg);
+    }
+
+    /* ==========================================================================
+       12. MODAIS ACESSÍVEIS (PARA ADULTOS / METADADOS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .meta-list {
+      margin: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 0.5rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.92rem;
+    }
+
+    .meta-row dt {
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .meta-row dd {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .channel-list {
+      padding-left: 1.2rem;
+      margin: 0.5rem 0 0;
+    }
+
+    .channel-list li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==========================================================================
+       13. RODAPÉ PERMANENTE
+       ========================================================================== */
+    footer.site-footer {
+      background-color: var(--bg-surface);
+      border-top: 2px solid var(--border-color);
+      padding: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .cc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-color);
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      .screen {
+        padding: 1.2rem 1rem;
+      }
+      .traffic-card {
+        grid-template-columns: 1fr;
+      }
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: 0.15rem;
+      }
+      .actions-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .actions-row .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       BARRA SUPERIOR FIXA DE ACESSIBILIDADE
+       ======================================================================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <button type="button" class="brand-mini" id="btn-top-home" aria-label="Ir para a tela inicial">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+          <circle cx="11.5" cy="11.5" r="2.6"/>
+          <path d="M13.5 13.5L16 16"/>
+        </svg>
+        <span>Detetive da Segurança Digital</span>
+      </button>
+
+      <nav class="a11y-controls" aria-label="Controles de acessibilidade e atalhos">
+        <button type="button" class="a11y-btn" id="btn-top-map" style="display: none;" aria-label="Voltar ao mapa de missões">Mapa</button>
+        <button type="button" class="a11y-btn" id="btn-font-dec" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" class="a11y-btn" id="btn-font-reset" aria-label="Restaurar tamanho padrão da fonte">A</button>
+        <button type="button" class="a11y-btn" id="btn-font-inc" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false" aria-label="Ativar ou desativar modo alto contraste">Alto Contraste</button>
+        <button type="button" class="a11y-btn" id="btn-sound" aria-pressed="true" aria-label="Ligar ou desligar sons">Som: Ligado</button>
+        <button type="button" class="a11y-btn" id="btn-tts" aria-label="Ouvir esta tela em voz alta">Ouvir</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         TELA 1 — ABERTURA
+         ====================================================================== -->
+    <section id="screen-intro" class="screen active" aria-labelledby="intro-title">
+      <div class="hero-top">
+        <svg class="hero-logo" viewBox="0 0 120 120" role="img" aria-label="Escudo do Clube de Detetives Digitais com lupa">
+          <title>Clube de Detetives Digitais</title>
+          <path d="M60 8 L104 26 V58 C104 86 84 104 60 113 C36 104 16 86 16 58 V26 Z" fill="#E3EFF8" stroke="#1B4965" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="56" cy="54" r="19" fill="#FFFFFF" stroke="#3D80A8" stroke-width="5"/>
+          <path d="M49 54 L54 59 L64 48" fill="none" stroke="#1F7A54" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="70" y1="68" x2="86" y2="84" stroke="#D98218" stroke-width="8" stroke-linecap="round"/>
+        </svg>
+
+        <h1 id="intro-title">Detetive da Segurança Digital</h1>
+
+        <div class="objective-banner">
+          <strong>Objetivo:</strong> Aprender a reconhecer pistas na internet, escolher atitudes seguras sozinho e saber a hora certa de chamar um adulto de confiança.
+        </div>
+      </div>
+
+      <!-- Escolha de Avatar e Apelido Sorteado (Privacidade garantida) -->
+      <div class="profile-box">
+        <div class="privacy-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>
+          </svg>
+          <span>Para sua privacidade, aqui nunca pedimos nome de verdade, foto ou endereço!</span>
+        </div>
+
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.25rem;">Escolha seu avatar do Clube de Detetives:</h2>
+        <div class="avatar-grid" id="avatar-grid" role="group" aria-label="Escolha um avatar"></div>
+
+        <div class="nickname-row">
+          <div>
+            <div style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 700;">Seu apelido secreto de detetive:</div>
+            <div class="nickname-display" id="nickname-display">Lupa Veloz</div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="btn-roll-nickname" style="min-height: 40px; padding: 0.5rem 0.9rem;">
+            Sortear outro apelido
+          </button>
+        </div>
+      </div>
+
+      <div class="actions-row actions-center">
+        <button type="button" class="btn btn-primary" id="btn-start-map">Começar / Mapa de Missões</button>
+        <button type="button" class="btn btn-light" id="btn-open-guide">Guia Rápido (Semáforo)</button>
+        <button type="button" class="btn btn-secondary" id="btn-open-adults">Para Adultos</button>
+        <button type="button" class="btn btn-secondary" id="btn-open-meta">Metadados e Licença</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 2 — EXPLORAÇÃO (GUIA RÁPIDO: SEMÁFORO)
+         ====================================================================== -->
+    <section id="screen-guide" class="screen" aria-labelledby="guide-title">
+      <h2 id="guide-title">Guia Rápido: Pare, Desconfie, Conte</h2>
+      <p>Use o <strong>Semáforo Digital</strong> em qualquer jogo, vídeo ou mensagem. Cada sinal tem uma cor, uma forma e um símbolo para ficar bem fácil de lembrar:</p>
+
+      <div class="traffic-grid">
+        <article class="traffic-card verde">
+          <div id="guide-icon-verde" aria-hidden="true"></div>
+          <div>
+            <h3 style="color: var(--signal-green); margin-bottom: 0.2rem;">VERDE · Seguro</h3>
+            <p style="margin: 0;"><strong>Quando:</strong> Situação conhecida e combinada com a família.<br><strong>O que fazer:</strong> Segue, atenta e aproveitando com tranquilidade.</p>
+          </div>
+        </article>
+
+        <article class="traffic-card amarelo">
+          <div id="guide-icon-amarelo" aria-hidden="true"></div>
+          <div>
+            <h3 style="color: var(--signal-yellow); margin-bottom: 0.2rem;">AMARELO · Atenção</h3>
+            <p style="margin: 0;"><strong>Quando:</strong> Dúvida, oferta, pedido ou link inesperado.<br><strong>O que fazer:</strong> Para e pergunta antes de agir.</p>
+          </div>
+        </article>
+
+        <article class="traffic-card vermelho">
+          <div id="guide-icon-vermelho" aria-hidden="true"></div>
+          <div>
+            <h3 style="color: var(--signal-red); margin-bottom: 0.2rem;">VERMELHO · Pare e Conte</h3>
+            <p style="margin: 0;"><strong>Quando:</strong> Segredo, foto, encontro, ameaça, risco ao corpo, dinheiro ou senha já entregue.<br><strong>O que fazer:</strong> Sai e conta agora para um adulto de confiança.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="trust-box">
+        <strong>Lembre-se sempre:</strong> Mesmo que você tenha clicado, respondido ou enviado, pode contar! Escolha <strong>2 ou 3 adultos de confiança</strong>: se o primeiro não ouvir, procure o próximo.
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-secondary" id="btn-guide-back">← Voltar ao Início</button>
+        <button type="button" class="btn btn-primary" id="btn-guide-to-map">Ir para o Mapa de Missões →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 3 — MAPA DAS 6 MISSÕES + DESAFIO FINAL
+         ====================================================================== -->
+    <section id="screen-map" class="screen" aria-labelledby="map-title">
+      <div class="map-header">
+        <div>
+          <h2 id="map-title" style="margin-bottom: 0.2rem;">Mapa das Missões</h2>
+          <p style="margin: 0;">Escolha qualquer missão para começar sua investigação!</p>
+        </div>
+        <div class="detective-chip" id="map-detective-chip"></div>
+      </div>
+
+      <div class="global-progress-box">
+        <div class="progress-row">
+          <span>Progresso total das 6 Missões</span>
+          <span id="global-progress-text">0/42 casos</span>
+        </div>
+        <div class="progress-track" role="progressbar" id="global-progress-bar" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0">
+          <div class="progress-fill" id="global-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="missions-grid" id="missions-grid"></div>
+
+      <!-- Cartão Especial: Desafio Final de Transferência -->
+      <div class="challenge-card">
+        <div>
+          <h3 style="margin-bottom: 0.2rem;">Desafio Final: Casos Novos</h3>
+          <p style="margin: 0;">6 situações inéditas (1 de cada missão) para testar seu olhar de detetive!</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;">
+          <span class="mission-status-pill" id="challenge-status-pill">0/6 casos</span>
+          <button type="button" class="btn btn-primary" id="btn-start-challenge">Abrir Desafio Final</button>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+          <button type="button" class="btn btn-secondary" id="btn-map-guide">Guia (Semáforo)</button>
+          <button type="button" class="btn btn-danger-soft" id="btn-reset-progress">Zerar progresso</button>
+        </div>
+        <button type="button" class="btn btn-success" id="btn-open-achievements">Minhas Conquistas</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 4 — TELA DE MISSÃO / DESAFIO (AÇÃO + FEEDBACK EM 3 PASSOS)
+         ====================================================================== -->
+    <section id="screen-mission" class="screen" aria-labelledby="mission-active-title">
+      <div class="case-header">
+        <span class="case-pill" id="case-counter">Caso 1 de 7</span>
+        <button type="button" class="a11y-btn" id="btn-listen-case" aria-label="Ouvir este caso em voz alta">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 010 7"/>
+          </svg>
+          Ouvir caso
+        </button>
+      </div>
+
+      <h2 id="mission-active-title">Título da Missão</h2>
+      <p id="mission-active-objective" style="margin-bottom: 0.5rem;"></p>
+
+      <div class="case-box">
+        <p class="case-text" id="case-scenario"></p>
+      </div>
+
+      <div class="options-list" id="case-options" role="group" aria-label="Escolha a atitude mais segura"></div>
+
+      <!-- Painel acolhedor quando a criança escolhe uma opção menos segura -->
+      <div class="retry-panel" id="retry-panel" role="status" aria-live="polite">
+        <h3 style="margin-bottom: 0.3rem; color: var(--signal-yellow);">Quase! Vale parar e reparar em uma pista.</h3>
+        <p id="retry-hint" style="margin-bottom: 0.9rem; color: var(--text-primary);"></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+          <button type="button" class="btn btn-primary" id="btn-retry-case">Tentar de novo</button>
+          <button type="button" class="btn btn-secondary" id="btn-show-full-feedback">Ver explicação completa</button>
+        </div>
+      </div>
+
+      <!-- Painel de Feedback obrigatório em 3 passos -->
+      <div class="feedback-panel" id="feedback-panel" role="status" aria-live="polite">
+        <div id="feedback-badge-container" style="margin-bottom: 0.5rem;"></div>
+        <h3 id="feedback-title" style="margin-bottom: 0.25rem;"></h3>
+        <ul class="feedback-steps">
+          <li><strong>1. Qual era a pista:</strong> <span id="fb-pista"></span></li>
+          <li><strong>2. O que fazer:</strong> <span id="fb-fazer"></span></li>
+          <li><strong>3. Precisa de adulto?</strong> <span id="fb-adulto"></span></li>
+        </ul>
+      </div>
+
+      <div class="actions-row" style="justify-content: space-between;">
+        <button type="button" class="btn btn-secondary" id="btn-mission-back-map">← Voltar ao Mapa</button>
+        <button type="button" class="btn btn-success" id="btn-next-case" style="display: none;">Próximo caso →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 5A — CONCLUSÃO DE UMA MISSÃO
+         ====================================================================== -->
+    <section id="screen-mission-done" class="screen" aria-labelledby="mission-done-title">
+      <div class="center-hero">
+        <div id="mission-done-badge" style="margin-bottom: 0.6rem;"></div>
+        <h2 id="mission-done-title">Missão Concluída!</h2>
+        <p id="mission-done-summary" style="max-width: 620px; margin: 0 auto;"></p>
+      </div>
+
+      <div class="trust-box" style="margin-bottom: 1.25rem;">
+        <strong>Dica do Clube:</strong> Sempre que ficar na dúvida, use o Semáforo: <strong>Pare, Desconfie, Conte</strong>!
+      </div>
+
+      <div class="actions-row actions-center">
+        <button type="button" class="btn btn-secondary" id="btn-redo-mission">Refazer missão</button>
+        <button type="button" class="btn btn-light" id="btn-done-to-map">Voltar ao Mapa</button>
+        <button type="button" class="btn btn-primary" id="btn-next-mission-from-done">Próxima missão →</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TELA 5B — MINHAS CONQUISTAS E CERTIFICADO FINAL
+         ====================================================================== -->
+    <section id="screen-achievements" class="screen" aria-labelledby="achievements-title">
+      <div class="certificate-card">
+        <div id="cert-avatar" style="margin-bottom: 0.5rem;"></div>
+        <h2 id="achievements-title" style="margin-bottom: 0.25rem;">Certificado do Clube de Detetives</h2>
+        <p style="font-size: 1.2rem; font-weight: 800; color: var(--brand-primary); margin-bottom: 0.4rem;" id="cert-nickname"></p>
+        <p id="cert-progress-summary" style="margin-bottom: 0;"></p>
+      </div>
+
+      <h3>Seus Selos de Investigação</h3>
+      <div class="badges-grid" id="badges-grid"></div>
+
+      <div class="trust-box" style="margin-top: 1rem;">
+        <strong>Lembrete final:</strong> <em>Pare, Desconfie, Conte!</em> Escolha <strong>2 ou 3 adultos de confiança</strong> na sua casa ou escola. Se o primeiro não puder ouvir na hora, procure o próximo.
+      </div>
+
+      <div class="actions-row actions-center">
+        <button type="button" class="btn btn-primary" id="btn-ach-to-map">Voltar ao Mapa de Missões</button>
+        <button type="button" class="btn btn-secondary" id="btn-ach-open-meta">Créditos e Licença CC</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       MODAL: PARA ADULTOS
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-adults" role="dialog" aria-modal="true" aria-labelledby="modal-adults-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-adults-title" style="margin: 0;">Para Adultos e Educadores</h2>
+        <button type="button" class="a11y-btn modal-close" data-close="modal-adults" aria-label="Fechar janela Para Adultos">Fechar ✕</button>
+      </div>
+
+      <div class="trust-box" style="margin-bottom: 1rem;">
+        Escute sem brigar nem tirar o aparelho como punição imediata — isso desestimula novos relatos. Reforce sempre: <strong>"mesmo que você tenha clicado, respondido ou enviado, pode contar"</strong>.
+      </div>
+
+      <p><strong>Contexto legal e proteção de contas:</strong> A Lei 15.211/2025 (ECA Digital), em vigor desde março de 2026, exige aferição de idade e proíbe caixas de recompensa (<em>loot boxes</em>) em jogos acessíveis a crianças. Ainda assim, vale configurar contas por idade (como Roblox Kids/Select) e manter diálogo aberto.</p>
+
+      <h3 style="margin-bottom: 0.4rem;">Canais Oficiais de Apoio e Denúncia</h3>
+      <ul class="channel-list">
+        <li><strong>Disque 100:</strong> violações contra crianças e adolescentes (gratuito).</li>
+        <li><strong>SaferNet — Canal de Ajuda:</strong> orientação sobre riscos e violências online.</li>
+        <li><strong>SaferNet — Denúncias:</strong> denúncia de páginas e conteúdos ilegais.</li>
+        <li><strong>Polícia Civil ou Conselho Tutelar:</strong> em casos de crime ou risco — guarde conversas e links sem repassar imagens de crianças.</li>
+        <li><strong>SAMU 192:</strong> em caso de emergência médica.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL: METADADOS, AUTORIA E LICENÇA
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modal-meta" role="dialog" aria-modal="true" aria-labelledby="modal-meta-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-meta-title" style="margin: 0;">Metadados, Autoria e Licença</h2>
+        <button type="button" class="a11y-btn modal-close" data-close="modal-meta" aria-label="Fechar janela de Metadados">Fechar ✕</button>
+      </div>
+
+      <dl class="meta-list">
+        <div class="meta-row"><dt>Título</dt><dd>Detetive da Segurança Digital</dd></div>
+        <div class="meta-row"><dt>Autoria</dt><dd>Grupo de Computação — Prática de Ensino III [Inserir nomes dos integrantes]</dd></div>
+        <div class="meta-row"><dt>Idioma / Versão</dt><dd>Português (pt-BR) | Versão 2.0 (6 Missões + Desafio de Transferência)</dd></div>
+        <div class="meta-row"><dt>Público-alvo</dt><dd>Crianças de 8 a 10 anos (4º e 5º ano do Ensino Fundamental)</dd></div>
+        <div class="meta-row"><dt>Requisitos</dt><dd>Leitura básica em português e familiaridade inicial com celular ou computador</dd></div>
+        <div class="meta-row"><dt>Palavras-chave</dt><dd>segurança digital, cidadania digital, crianças, autoproteção, cyberbullying, golpes online, IA generativa, educação em computação</dd></div>
+        <div class="meta-row"><dt>Formato e durabilidade</dt><dd>Página web interativa em arquivo único (HTML5/CSS3/JS puros), offline-first, sem coleta de dados pessoais</dd></div>
+        <div class="meta-row"><dt>Licença</dt><dd>Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 Internacional (CC BY-NC-SA 4.0)</dd></div>
+        <div class="meta-row"><dt>Uso de IA documentado</dt><dd>Apoio de IA generativa na síntese de pesquisa (Claude) e na estruturação didática/código HTML, CSS e JS, com revisão humana prevista</dd></div>
+        <div class="meta-row"><dt>Fontes da pesquisa</dt><dd>TIC Kids Online Brasil 2025 (Cetic.br/CGI.br); Lei 15.211/2025 (ECA Digital); SaferNet Brasil; Sociedade Brasileira de Pediatria (SBP); UNICEF; MJSP e MDHC (guia sobre IA na infância); Roblox (contas Kids e Select)</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RODAPÉ PERMANENTE
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Autoria:</strong> Grupo de Computação — Prática de Ensino III [Inserir nomes dos integrantes]</div>
+      <div class="footer-links">
+        <button type="button" class="a11y-btn" id="btn-footer-adults">Para Adultos</button>
+        <button type="button" class="a11y-btn" id="btn-footer-meta">Metadados e Licença</button>
+        <span class="cc-badge">CC BY-NC-SA 4.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT PURO (100% OFFLINE E BEM COMENTADO)
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. AVATARES E APELIDOS SEGUROS (PRIVACIDADE DO PRÓPRIO ODA)
+         ---------------------------------------------------------------------- */
+      const NICKNAMES = [
+        "Lupa Veloz", "Coruja Atenta", "Raposa Esperta", "Estrela Guia",
+        "Arara Alerta", "Guardião Calmo", "Lobo Leal", "Bússola Clara"
+      ];
+
+      const AVATARS = [
+        {
+          id: "coruja", name: "Coruja",
+          svg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#E3EFF8" stroke="#1B4965" stroke-width="3"/><circle cx="24" cy="30" r="7" fill="#FFF" stroke="#1B4965" stroke-width="2.5"/><circle cx="40" cy="30" r="7" fill="#FFF" stroke="#1B4965" stroke-width="2.5"/><circle cx="24" cy="30" r="3" fill="#1B4965"/><circle cx="40" cy="30" r="3" fill="#1B4965"/><polygon points="28,39 36,39 32,46" fill="#D98218"/></svg>`
+        },
+        {
+          id: "raposa", name: "Raposa",
+          svg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><polygon points="14,14 26,28 14,34" fill="#D98218"/><polygon points="50,14 38,28 50,34" fill="#D98218"/><circle cx="32" cy="36" r="18" fill="#FDE6C4" stroke="#D98218" stroke-width="3"/><circle cx="25" cy="34" r="2.8" fill="#1B4965"/><circle cx="39" cy="34" r="2.8" fill="#1B4965"/><polygon points="28,42 36,42 32,47" fill="#1B4965"/></svg>`
+        },
+        {
+          id: "lupa", name: "Lupa",
+          svg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="28" cy="28" r="16" fill="#EBF7F1" stroke="#1F7A54" stroke-width="4"/><line x1="40" y1="40" x2="53" y2="53" stroke="#D98218" stroke-width="6" stroke-linecap="round"/><path d="M22 28l4 4 8-8" fill="none" stroke="#1F7A54" stroke-width="3.5" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: "estrela", name: "Estrela",
+          svg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><polygon points="32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24" fill="#FFF5E6" stroke="#D98218" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="34" r="4" fill="#D98218"/></svg>`
+        },
+        {
+          id: "tartaruga", name: "Tartaruga",
+          svg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><ellipse cx="32" cy="36" rx="20" ry="15" fill="#EBF7F1" stroke="#1F7A54" stroke-width="3.5"/><circle cx="52" cy="34" r="6" fill="#1F7A54"/><line x1="20" y1="36" x2="44" y2="36" stroke="#1F7A54" stroke-width="2.5"/><line x1="32" y1="21" x2="32" y2="51" stroke="#1F7A54" stroke-width="2.5"/></svg>`
+        },
+        {
+          id: "arara", name: "Arara",
+          svg: `<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><circle cx="30" cy="32" r="18" fill="#E3EFF8" stroke="#3D80A8" stroke-width="3.5"/><path d="M44 26 Q56 26 52 40 Q46 36 42 36 Z" fill="#D98218"/><circle cx="28" cy="28" r="5" fill="#FFF"/><circle cx="29" cy="28" r="2.5" fill="#1B4965"/></svg>`
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. ÍCONES E BADGES DO SEMÁFORO (COR + FORMA GEOMÉTRICA + TEXTO)
+         ---------------------------------------------------------------------- */
+      const SIGNAL_META = {
+        verde: {
+          label: "VERDE · Seguro",
+          iconSmall: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F7A54"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+          iconLarge: `<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="#1F7A54"/><path d="M19 33l9 9 17-18" fill="none" stroke="#FFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        },
+        amarelo: {
+          label: "AMARELO · Atenção",
+          iconSmall: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 22,20 2,20" fill="#D98218"/><line x1="12" y1="8.5" x2="12" y2="14" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="#FFF"/></svg>`,
+          iconLarge: `<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><polygon points="32,6 58,54 6,54" fill="#D98218" stroke="#D98218" stroke-width="4" stroke-linejoin="round"/><line x1="32" y1="22" x2="32" y2="38" stroke="#FFF" stroke-width="5.5" stroke-linecap="round"/><circle cx="32" cy="46.5" r="3.2" fill="#FFF"/></svg>`
+        },
+        vermelho: {
+          label: "VERMELHO · Pare e Conte",
+          iconSmall: `<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><polygon points="7.5,2 16.5,2 22,7.5 22,16.5 16.5,22 7.5,22 2,16.5 2,7.5" fill="#C03939"/><rect x="7" y="10.5" width="10" height="3" rx="1.5" fill="#FFF"/></svg>`,
+          iconLarge: `<svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true"><polygon points="20,6 44,6 58,20 58,44 44,58 20,58 6,44 6,20" fill="#C03939"/><rect x="18" y="28" width="28" height="8" rx="4" fill="#FFF"/></svg>`
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         3. DADOS COMPLETOS: 6 MISSÕES (42 CASOS)
+         ---------------------------------------------------------------------- */
+      const MISSIONS = [
+        {
+          id: "m1", num: 1, title: "O Caso do Prêmio Impossível",
+          theme: "Golpes, links e downloads",
+          objective: "Identificar pelo menos duas pistas de golpe antes de clicar ou instalar.",
+          badge: "Selo Caça-Golpes",
+          summary: "Você aprendeu a desconfiar de promessas grátis demais, códigos de SMS, botões falsos e pressa.",
+          cases: [
+            {
+              id: "m1c1", signal: "vermelho",
+              scenario: 'Um vídeo curto ensina um "gerador" de diamantes que pede a sua senha.',
+              hint: "Repare no que o vídeo está pedindo: algo grátis demais junto com a sua senha!",
+              options: [
+                { text: "Fechar o vídeo e não digitar a senha", correct: true },
+                { text: "Testar rápido com a senha só para ver se funciona", correct: false },
+                { text: "Mandar o link para um amigo testar primeiro", correct: false }
+              ],
+              pista: "Promessa de algo grátis demais (o próprio Roblox afirma que não existe Robux grátis) e pedido de senha fora do jogo.",
+              fazer: "Não clicar, não entregar senha nem item, bloquear e denunciar.",
+              adulto: "Sim, avise um adulto se você ou um amigo já digitou a senha ou se a conta mudou sozinha; a culpa não é sua."
+            },
+            {
+              id: "m1c2", signal: "amarelo",
+              scenario: 'Um jogador propõe: "me empresta sua skin que devolvo outra melhor".',
+              hint: "Desconfie de trocas em que você precisa entregar primeiro para ganhar em dobro.",
+              options: [
+                { text: "Recusar a troca, bloquear e denunciar no jogo", correct: true },
+                { text: "Entregar a skin porque ele prometeu devolver", correct: false },
+                { text: "Pedir para ele jurar que não vai roubar", correct: false }
+              ],
+              pista: "Troca em que você entrega primeiro e promessa de ganhar em dobro.",
+              fazer: "Não entregar item nem senha, encerrar a conversa, bloquear e denunciar.",
+              adulto: "Se já tiver entregado um item, perdido a conta ou aparecido compra, conte agora a um adulto de confiança."
+            },
+            {
+              id: "m1c3", signal: "amarelo",
+              scenario: "Um colega manda no WhatsApp um link de brinde, com pedido para repassar para 10 amigos.",
+              hint: "Mesmo quando vem de um colega, contas podem ser invadidas.",
+              options: [
+                { text: "Não clicar, não repassar e confirmar com o colega fora do app", correct: true },
+                { text: "Clicar porque foi um colega conhecido quem mandou", correct: false },
+                { text: "Repassar para todo mundo para liberar o brinde", correct: false }
+              ],
+              pista: "Brinde sem motivo, pedido de repassar para 10 amigos e mensagem que pode vir de uma conta invadida.",
+              fazer: "Não clicar, não repassar e perguntar ao colega pessoalmente ou por ligação.",
+              adulto: "Chame um adulto se clicou no link ou se o aparelho ficou estranho."
+            },
+            {
+              id: "m1c4", signal: "amarelo",
+              scenario: 'Ao procurar um mod de Minecraft, aparecem vários botões grandes de "baixar".',
+              hint: "Sites fora da loja oficial costumam esconder botões falsos de download.",
+              options: [
+                { text: "Fechar a página e pedir ajuda a um adulto antes de instalar qualquer coisa", correct: true },
+                { text: "Clicar no botão maior e mais colorido", correct: false },
+                { text: "Baixar todos até achar o certo", correct: false }
+              ],
+              pista: 'Vários botões falsos de "baixar" fora da loja oficial e risco de programa malicioso.',
+              fazer: "Fechar a página e não instalar mods nem apps fora da loja oficial.",
+              adulto: "Sim, peça ajuda antes de baixar e avise já se algo foi instalado ou liberou permissões estranhas."
+            },
+            {
+              id: "m1c5", signal: "amarelo",
+              scenario: "Um anúncio piscando diz que você foi sorteado e tem só 1 minuto para resgatar um celular.",
+              hint: "Observe a pressa exagerada e o prêmio sem você ter participado de sorteio.",
+              options: [
+                { text: "Fechar o anúncio sem clicar em nada", correct: true },
+                { text: "Preencher rápido antes que o minuto acabe", correct: false },
+                { text: "Clicar só para saber como ganhou", correct: false }
+              ],
+              pista: 'Prêmio sem ter participado, tela piscando e pressa ("só 1 minuto").',
+              fazer: "Fechar o anúncio e ignorar; sorteio surpresa assim é golpe.",
+              adulto: "Chame um adulto se clicou ou se apareceu pedido de pagamento ou cartão."
+            },
+            {
+              id: "m1c6", signal: "vermelho",
+              scenario: "Chega um código por SMS no celular e alguém no jogo pede esse número.",
+              hint: "Um código de SMS funciona como uma chave da sua conta!",
+              options: [
+                { text: "Nunca enviar o código, parar de conversar e avisar um adulto", correct: true },
+                { text: "Mandar o código porque ele disse que é só para dar um presente", correct: false },
+                { text: "Ler só os primeiros números para ajudar", correct: false }
+              ],
+              pista: "Pedido de código de SMS vindo de outra pessoa — código recebido por SMS nunca se repassa.",
+              fazer: "Não responder, bloquear e denunciar.",
+              adulto: "Sim, chame um adulto de confiança imediatamente, pois alguém pode estar tentando entrar na conta."
+            },
+            {
+              id: "m1c7", signal: "verde",
+              scenario: "O próprio jogo mostra um evento oficial de recompensa, e você confere com o responsável sem sair do aplicativo.",
+              hint: "Nem tudo na internet é golpe — repare se o evento é oficial e conferido.",
+              options: [
+                { text: "Conferir com o responsável dentro do próprio jogo antes de aceitar", correct: true },
+                { text: "Desconfiar de tudo e apagar o jogo na hora", correct: false },
+                { text: "Procurar um site fora do jogo que prometa o dobro de prêmio", correct: false }
+              ],
+              pista: "Evento dentro do próprio jogo oficial, sem pedir senha nem link externo, e conferido com o responsável.",
+              fazer: "Pode aproveitar com tranquilidade! Nem tudo na internet é golpe quando a gente checa.",
+              adulto: "Você já fez o melhor: conferiu com o responsável."
+            }
+          ]
+        },
+        {
+          id: "m2", num: 2, title: "O Cofre Secreto",
+          theme: "Dados pessoais e senhas",
+          objective: "Separar o que pode ser compartilhado do que é informação protegida.",
+          badge: "Selo Guardião de Dados",
+          summary: "Você aprendeu a proteger senhas, endereço, escola, fotos e permissões de aplicativos.",
+          cases: [
+            {
+              id: "m2c1", signal: "amarelo",
+              scenario: "Na criação de um apelido de jogo, você pensa em usar seu nome completo e ano de nascimento.",
+              hint: "Seu nome real e idade ajudam desconhecidos a descobrir quem você é.",
+              options: [
+                { text: "Inventar um apelido divertido que não revele nome nem idade", correct: true },
+                { text: "Usar o nome completo para os amigos acharem fácil", correct: false },
+                { text: "Colocar o apelido só com o ano de nascimento e a escola", correct: false }
+              ],
+              pista: "Nome real e ano de nascimento entregam quem você é e sua idade para desconhecidos.",
+              fazer: "Criar um apelido criativo sem dados reais e manter o perfil privado.",
+              adulto: "Peça ajuda a um adulto para ajustar a privacidade se já tiver usado seu nome real."
+            },
+            {
+              id: "m2c2", signal: "amarelo",
+              scenario: 'Um teste divertido diz: "descubra qual personagem você é" e pede o nome da sua escola e do seu pet.',
+              hint: "Algumas brincadeiras coletam dados usados em senhas e para localizar você.",
+              options: [
+                { text: "Fechar o teste e não responder informações pessoais", correct: true },
+                { text: "Preencher tudo porque é só uma brincadeira", correct: false },
+                { text: "Responder só o nome da escola porque o pet é segredo", correct: false }
+              ],
+              pista: "Testes e sorteios que pedem escola, nome completo ou pet (muito usado em senhas e para descobrir onde você estuda).",
+              fazer: "Não preencher e sair do teste.",
+              adulto: "Chame um adulto se já informou dados da escola ou da família."
+            },
+            {
+              id: "m2c3", signal: "vermelho",
+              scenario: "Você tirou uma foto com o uniforme da escola bem em frente da sua casa e quer postar.",
+              hint: "Olhe bem para o que aparece no uniforme e no fundo da foto!",
+              options: [
+                { text: "Não postar essa foto porque mostra onde você estuda e mora", correct: true },
+                { text: "Postar rápido antes que alguém veja", correct: false },
+                { text: "Postar colocando apenas um emoji pequeno no rosto", correct: false }
+              ],
+              pista: "Fundo da foto com uniforme, nome da escola, placa da rua ou fachada da casa revela sua localização física.",
+              fazer: "Conferir sempre o fundo antes de enviar e escolher fotos sem essas pistas.",
+              adulto: "Se já postou uma foto assim, peça para um adulto ajudar a apagar e deixar a conta privada."
+            },
+            {
+              id: "m2c4", signal: "vermelho",
+              scenario: 'Seu melhor amigo pede a sua senha "só para ajudar a passar de fase".',
+              hint: "Mesmo com amigos queridos, a senha deve ficar protegida.",
+              options: [
+                { text: "Não passar a senha; senha só se divide com o responsável", correct: true },
+                { text: "Passar a senha porque ele é seu melhor amigo", correct: false },
+                { text: "Anotar a senha num papel e mandar foto", correct: false }
+              ],
+              pista: "Pedido de senha, mesmo vindo de um amigo próximo.",
+              fazer: "Recusar com educação e jogar junto sem dividir a senha; se for preciso, troque a senha.",
+              adulto: "Se já contou a senha para alguém, avise um adulto para trocá-la — sem medo de contar."
+            },
+            {
+              id: "m2c5", signal: "vermelho",
+              scenario: "Um jogador no chat pergunta em que cidade você mora e a que horas fica sozinho em casa.",
+              hint: "Perguntas sobre endereço e rotina em casa são um alerta muito sério.",
+              options: [
+                { text: "Não responder, sair da conversa e contar para um adulto agora", correct: true },
+                { text: "Responder só a cidade para não parecer mal-educado", correct: false },
+                { text: "Dizer a hora que os pais saem, mas sem dar o endereço", correct: false }
+              ],
+              pista: "Perguntas sobre endereço, cidade, horários ou se há adulto em casa colocam sua segurança física em risco.",
+              fazer: "Nunca responder, bloquear o usuário e sair do chat.",
+              adulto: "Sim, Sinal Vermelho! Avise imediatamente um adulto de confiança."
+            },
+            {
+              id: "m2c6", signal: "amarelo",
+              scenario: "Um aplicativo novo de filtro de fotos pede acesso à localização, microfone e contatos.",
+              hint: "Pense: um filtro de fotos realmente precisa saber onde você mora e ler seus contatos?",
+              options: [
+                { text: "Não liberar essas permissões e chamar um adulto para verificar", correct: true },
+                { text: 'Clicar em "permitir tudo" para usar o filtro logo', correct: false },
+                { text: "Liberar só os contatos da família", correct: false }
+              ],
+              pista: "Um filtro de fotos não precisa saber onde você está nem ler seus contatos.",
+              fazer: "Parar, não aceitar e fechar o aplicativo.",
+              adulto: "Sim, peça para um adulto revisar as permissões ou desinstalar se já instalou."
+            },
+            {
+              id: "m2c7", signal: "verde",
+              scenario: "Você escolhe um avatar de desenho animado e um apelido sem nenhum dado real.",
+              hint: "Veja se essa escolha revela ou protege a sua identidade.",
+              options: [
+                { text: "Usar esse avatar e apelido e manter o perfil protegido", correct: true },
+                { text: "Trocar o desenho por uma foto com o uniforme da escola", correct: false },
+                { text: "Colocar seu endereço na bio para ninguém confundir", correct: false }
+              ],
+              pista: "Avatar de desenho + apelido inventado protegem sua identidade e sua privacidade.",
+              fazer: "Continuar usando assim e lembrar de conferir com um adulto se o perfil está privado.",
+              adulto: "Não há risco aqui — você acertou na proteção!"
+            }
+          ]
+        },
+        {
+          id: "m3", num: 3, title: "Quem Está Atrás do Avatar?",
+          theme: "Desconhecidos e aliciamento",
+          objective: "Reconhecer pedidos de segredo, troca e mudança de aplicativo, e saber contar.",
+          badge: "Selo Escudo Alerta",
+          summary: "Você sabe identificar pedidos de segredo, mudança de app, foto ou encontro — e que a culpa nunca é sua.",
+          cases: [
+            {
+              id: "m3c1", signal: "amarelo",
+              scenario: "Um jogador diz ter 10 anos, igual a você, mas vocês não se conhecem pessoalmente.",
+              hint: "Na internet, qualquer pessoa pode escolher um avatar e dizer a idade que quiser.",
+              options: [
+                { text: "Lembrar que não dá para confirmar quem está atrás da tela e não passar dados pessoais", correct: true },
+                { text: "Acreditar e contar sua escola e telefone", correct: false },
+                { text: "Virar melhor amigo online no mesmo dia", correct: false }
+              ],
+              pista: "Na internet qualquer pessoa pode escolher um avatar e dizer qualquer idade.",
+              fazer: "Tratar desconhecidos como desconhecidos e nunca compartilhar dados nem fotos.",
+              adulto: "Conte a um adulto se a conversa começar a parecer estranha ou pedir algo pessoal."
+            },
+            {
+              id: "m3c2", signal: "vermelho",
+              scenario: "Um amigo virtual oferece moedas grátis e pede para continuar a conversa em outro aplicativo.",
+              hint: "Presente em troca de algo + convite para sair do jogo é um padrão de alerta.",
+              options: [
+                { text: "Recusar, não ir para outro aplicativo e contar para um adulto", correct: true },
+                { text: "Ir para o outro aplicativo só para pegar as moedas", correct: false },
+                { text: "Passar o WhatsApp prometendo não falar nada mais", correct: false }
+              ],
+              pista: "Presente em troca de algo + convite para mudar de aplicativo onde há menos proteção.",
+              fazer: "Parar de responder, bloquear e denunciar dentro do jogo.",
+              adulto: "Sim, Sinal Vermelho! Avise agora um adulto de confiança."
+            },
+            {
+              id: "m3c3", signal: "vermelho",
+              scenario: "Alguém na internet pede para você manter as conversas em segredo e não contar aos pais.",
+              hint: 'Quando alguém diz "não conta para ninguém", é hora de parar e contar na hora!',
+              options: [
+                { text: "Sair da conversa e contar imediatamente para um adulto de confiança", correct: true },
+                { text: "Guardar o segredo para não perder a amizade", correct: false },
+                { text: "Continuar conversando se prometer não enviar foto", correct: false }
+              ],
+              pista: 'Pedido de segredo ("não conta para ninguém") é o maior sinal de alerta.',
+              fazer: "Parar de responder; você não precisa ser educado com quem causa desconforto.",
+              adulto: "Sim, conte agora! Mesmo que já tenha conversado antes, a culpa nunca é sua."
+            },
+            {
+              id: "m3c4", signal: "vermelho",
+              scenario: "Um contato online pede uma foto sua ou que você ligue a câmera.",
+              hint: "Fotos e câmera para desconhecidos online são Sinal Vermelho.",
+              options: [
+                { text: "Não enviar foto, não ligar a câmera, sair e avisar um adulto já", correct: true },
+                { text: "Mandar só uma foto do rosto para ele parar de pedir", correct: false },
+                { text: "Ligar a câmera por um segundo e desligar", correct: false }
+              ],
+              pista: "Pedido de foto, vídeo ou câmera vindo de alguém online.",
+              fazer: "Não enviar nada, bloquear e sair imediatamente.",
+              adulto: "Sim, Sinal Vermelho! Conte a um adulto de confiança agora; se já enviou algo, a culpa não é sua."
+            },
+            {
+              id: "m3c5", signal: "vermelho",
+              scenario: 'Um "amigo" que você só conhece pela internet propõe um encontro perto da sua escola.',
+              hint: "Encontros marcados com desconhecidos da internet nunca são seguros.",
+              options: [
+                { text: "Nunca aceitar, parar de responder e avisar um adulto imediatamente", correct: true },
+                { text: "Ir rapidinho só se for de dia", correct: false },
+                { text: "Chamar um colega da mesma idade para ir junto escondido", correct: false }
+              ],
+              pista: "Convite de desconhecido online para encontro presencial.",
+              fazer: "Jamais marcar nem ir ao encontro; sair do aplicativo.",
+              adulto: "Sim, Sinal Vermelho urgente! Conte imediatamente a dois adultos se o primeiro não puder ouvir agora."
+            },
+            {
+              id: "m3c6", signal: "vermelho",
+              scenario: "Você parou de responder um desconhecido e ele ficou bravo e começou a fazer ameaças.",
+              hint: "Quem ameaça quer deixar você com medo — não obedeça e peça ajuda.",
+              options: [
+                { text: "Não responder, guardar a prova com um adulto e bloquear a conta", correct: true },
+                { text: "Obedecer ao que ele quer para ele ficar calmo", correct: false },
+                { text: "Discutir de volta e mandar fotos para se defender", correct: false }
+              ],
+              pista: 'Chantagem, raiva ou ameaça quando você diz "não".',
+              fazer: "Não ceder, não responder e sair da conversa.",
+              adulto: "Sim, Sinal Vermelho! Chame um adulto agora para guardar as mensagens e denunciar; a culpa não é sua."
+            },
+            {
+              id: "m3c7", signal: "verde",
+              scenario: "Seu primo, que você conhece pessoalmente e seus pais autorizaram, convida você para jogar.",
+              hint: "Repare: você conhece ele na vida real e seus pais autorizaram.",
+              options: [
+                { text: "Aceitar jogar com ele combinando o tempo com os responsáveis", correct: true },
+                { text: "Bloquear o primo só porque é um convite online", correct: false },
+                { text: "Chamar desconhecidos do chat para a sala sem avisar os pais", correct: false }
+              ],
+              pista: "Pessoa conhecida pessoalmente e partida autorizada pelos responsáveis.",
+              fazer: "Aproveitar a brincadeira em segurança e avisar se alguém estranho entrar no chat.",
+              adulto: "Tudo certo — a família já conhece e combinou!"
+            }
+          ]
+        },
+        {
+          id: "m4", num: 4, title: "Time do Respeito",
+          theme: "Cyberbullying",
+          objective: "Escolher ações que protegem quem sofre sem aumentar o conflito.",
+          badge: "Selo Time do Respeito",
+          summary: "Você escolheu não repassar ofensas, apoiar colegas, pedir desculpas quando errar e chamar adultos.",
+          cases: [
+            {
+              id: "m4c1", signal: "vermelho",
+              scenario: "Uma figurinha feita com a foto de um colega para rir dele circula no grupo da turma.",
+              hint: "Se a brincadeira machuca alguém e usa a foto dele, não repasse.",
+              options: [
+                { text: "Não repassar, apoiar o colega e avisar um adulto de confiança", correct: true },
+                { text: "Rir e mandar para mais gente para não ficar de fora", correct: false },
+                { text: "Responder xingando quem fez a figurinha", correct: false }
+              ],
+              pista: 'Exposição ou montagem com foto de colega em que a "brincadeira" só tem graça para um lado.',
+              fazer: "Não repassar, não rir, mandar uma mensagem gentil ao colega e guardar a prova com um adulto.",
+              adulto: "Sim, avise um adulto ou a escola sempre que foto ou montagem estiver circulando."
+            },
+            {
+              id: "m4c2", signal: "amarelo",
+              scenario: "Depois de perder uma partida, o seu time começa a xingar um jogador no chat de voz.",
+              hint: "Muitos contra um não é justo nem divertido.",
+              options: [
+                { text: "Não participar dos xingamentos, mutar/denunciar e acolher o jogador", correct: true },
+                { text: "Xingar também porque ele jogou mal", correct: false },
+                { text: "Ficar rindo em silêncio no microfone", correct: false }
+              ],
+              pista: "Muitos contra um e ofensas que machucam e estragam o jogo.",
+              fazer: "Não revidar, silenciar ou denunciar e incentivar respeito no time.",
+              adulto: "Chame um adulto se os xingamentos se repetirem ou virarem ameaça."
+            },
+            {
+              id: "m4c3", signal: "amarelo",
+              scenario: "Alguns colegas criam um grupo novo deixando uma pessoa de fora de propósito.",
+              hint: "Deixar alguém de fora de propósito causa tristeza e isolamento.",
+              options: [
+                { text: "Não entrar nessa exclusão e conversar com um adulto se isso estiver machucando alguém", correct: true },
+                { text: "Entrar no grupo e inventar apelidos para quem ficou fora", correct: false },
+                { text: "Compartilhar prints de dentro do grupo para provocar mais briga", correct: false }
+              ],
+              pista: "Exclusão combinada para deixar alguém triste ou isolado.",
+              fazer: "Não apoiar a exclusão, falar com gentileza com quem ficou de fora e tentar incluir.",
+              adulto: "Sim, se virar perseguição repetida ou fizer alguém não querer ir à escola."
+            },
+            {
+              id: "m4c4", signal: "amarelo",
+              scenario: "Você recebe vários comentários maldosos em um desenho que publicou.",
+              hint: "Você não precisa enfrentar comentários cruéis sozinho nem revidar.",
+              options: [
+                { text: "Não revidar, guardar a tela, bloquear e contar a um adulto", correct: true },
+                { text: "Responder xingando cada comentário", correct: false },
+                { text: "Apagar tudo escondido e acreditar que seu desenho é horrível", correct: false }
+              ],
+              pista: "Ataques repetidos que dão tristeza, raiva ou vontade de parar de usar o app.",
+              fazer: "Não responder à provocação, bloquear os perfis e guardar os prints.",
+              adulto: "Sim, peça apoio a um adulto — ninguém merece enfrentar comentários cruéis sozinho."
+            },
+            {
+              id: "m4c5", signal: "amarelo",
+              scenario: "Um amigo pede que você repasse um áudio gravado escondido de outra criança.",
+              hint: "Espalhar algo gravado sem permissão desrespeita a privacidade do colega.",
+              options: [
+                { text: "Recusar e não repassar o áudio para respeitar a privacidade do colega", correct: true },
+                { text: "Repassar só para o melhor amigo e pedir segredo", correct: false },
+                { text: "Ouvir com a turma toda no recreio", correct: false }
+              ],
+              pista: "Áudio gravado sem permissão e pedido para espalhar.",
+              fazer: "Dizer não, não repassar e interromper a corrente de fofoca.",
+              adulto: "Chame um adulto se o áudio continuar circulando ou estiver causando sofrimento."
+            },
+            {
+              id: "m4c6", signal: "amarelo",
+              scenario: "Você percebe que fez uma brincadeira que ofendeu um colega no chat e quer consertar.",
+              hint: "Errar acontece — o mais corajoso é reconhecer e reparar!",
+              options: [
+                { text: "Pedir desculpas com sinceridade, apagar a mensagem e não repetir", correct: true },
+                { text: "Fingir que nada aconteceu e culpar o celular", correct: false },
+                { text: "Rir e dizer que ele é chato por não aguentar brincadeira", correct: false }
+              ],
+              pista: "Quando alguém fica chateado, deixou de ser brincadeira.",
+              fazer: "Reconhecer o erro, pedir desculpas de verdade e reparar o dano.",
+              adulto: "Pode pedir ajuda a um adulto ou professor para ajudar a conversar e resolver bem."
+            },
+            {
+              id: "m4c7", signal: "verde",
+              scenario: "Um colega comenta, com gentileza, uma ideia de como melhorar o vídeo que você fez.",
+              hint: "Olhe o tom do comentário: foi feito para ajudar com respeito?",
+              options: [
+                { text: "Agradecer pela dica e continuar criando com respeito", correct: true },
+                { text: "Bloquear o colega achando que toda sugestão é ataque", correct: false },
+                { text: "Brigar com ele nos comentários", correct: false }
+              ],
+              pista: "Opinião respeitosa, feita para ajudar e sem xingamentos nem zombaria.",
+              fazer: "Valorizar o feedback gentil e conversar normalmente!",
+              adulto: "Não precisa de alarme — essa é uma convivência saudável online."
+            }
+          ]
+        },
+        {
+          id: "m5", num: 5, title: "Botão de Pausa",
+          theme: "Desafios, correntes e conteúdo que faz mal",
+          objective: "Interromper, não repassar e procurar ajuda.",
+          badge: "Selo Botão de Pausa",
+          summary: 'Você aprendeu que dizer "não" também é coragem e que proteger sua saúde vem sempre em primeiro lugar.',
+          cases: [
+            {
+              id: "m5c1", signal: "vermelho",
+              scenario: 'Um vídeo pede para fazer um "teste de coragem" arriscado e filmar para postar.',
+              hint: "Dizer não a algo que pode machucar também é coragem!",
+              options: [
+                { text: "Não fazer, não filmar, fechar o vídeo e avisar um adulto", correct: true },
+                { text: "Fazer só um pouquinho para não parecer medroso", correct: false },
+                { text: "Mandar no grupo para ver se alguém tem coragem", correct: false }
+              ],
+              pista: '"Duvido você fazer", "filme e poste" ou qualquer coisa que possa machucar.',
+              fazer: 'Dizer "não" também é coragem! Não assista de novo nem compartilhe.',
+              adulto: "Sim, avise já se alguém da turma pensar em tentar (e em caso de alguém passando mal, ligar 192 — SAMU)."
+            },
+            {
+              id: "m5c2", signal: "vermelho",
+              scenario: "Colegas combinam um desafio escondido no recreio e pedem segredo dos adultos.",
+              hint: "Proteger os amigos é mais importante do que guardar segredo perigoso.",
+              options: [
+                { text: "Recusar participar e contar para um professor ou adulto de confiança", correct: true },
+                { text: "Guardar segredo para não estragar o plano", correct: false },
+                { text: "Ficar olhando de longe e filmar tudo", correct: false }
+              ],
+              pista: "Desafio em segredo que pode colocar a saúde ou a segurança de alguém em perigo.",
+              fazer: "Não participar nem filmar; proteger amigos é mais importante que segredo.",
+              adulto: "Sim, Sinal Vermelho! Conte agora para a professora ou responsável antes que alguém se machuque."
+            },
+            {
+              id: "m5c3", signal: "amarelo",
+              scenario: 'Uma corrente diz que "algo ruim vai acontecer" se você não repassar a mensagem.',
+              hint: "Mensagens no celular não têm poder mágico de causar azar!",
+              options: [
+                { text: "Apagar ou ignorar e não repassar a corrente", correct: true },
+                { text: "Repassar para 5 pessoas só por precaução", correct: false },
+                { text: "Enviar para os colegas mais novos da escola", correct: false }
+              ],
+              pista: "Ameaça de azar ou punição mágica para obrigar você a espalhar a mensagem.",
+              fazer: "Parar a corrente na hora; mensagens não têm poder de causar azar.",
+              adulto: "Se a corrente deixou você com medo, converse com um adulto de confiança."
+            },
+            {
+              id: "m5c4", signal: "vermelho",
+              scenario: "Um vídeo com capa de personagem infantil começa a mostrar cenas assustadoras.",
+              hint: "Se deu frio na barriga ou medo, pause e feche na hora.",
+              options: [
+                { text: 'Virar a tela ou fechar, marcar "não tenho interesse" e contar como se sentiu', correct: true },
+                { text: "Continuar assistindo até o final para ver se melhora", correct: false },
+                { text: "Mandar o vídeo para o irmão mais novo", correct: false }
+              ],
+              pista: "Frio na barriga, medo ou personagem conhecido fazendo coisas estranhas/assustadoras.",
+              fazer: 'Pausar e fechar na hora, denunciar ou marcar "não tenho interesse".',
+              adulto: "Sim, conte a um adulto se a imagem não sair da cabeça ou se alguém enviou de propósito."
+            },
+            {
+              id: "m5c5", signal: "vermelho",
+              scenario: "Um link no grupo abre uma imagem imprópria que deixa você com vergonha.",
+              hint: "Feche a tela — você não fez nada de errado por ver sem querer.",
+              options: [
+                { text: "Fechar imediatamente e contar para um adulto de confiança", correct: true },
+                { text: "Salvar no celular para mostrar na escola", correct: false },
+                { text: "Clicar nos outros links do mesmo grupo", correct: false }
+              ],
+              pista: "Sentimento de vergonha, desconforto ou imagem que não é para a sua idade.",
+              fazer: "Fechar a tela e não compartilhar com ninguém.",
+              adulto: "Sim, Sinal Vermelho! Conte a um adulto — especialmente se alguém enviou de propósito ou pediu segredo. A culpa não é sua."
+            },
+            {
+              id: "m5c6", signal: "vermelho",
+              scenario: 'Um desconhecido propõe "missões cada vez mais estranhas" em um jogo ou app de mensagem.',
+              hint: "Ninguém na internet deve mandar você cumprir tarefas escondidas.",
+              options: [
+                { text: "Parar imediatamente, bloquear e contar para um adulto", correct: true },
+                { text: "Fazer só a primeira missão porque parece fácil", correct: false },
+                { text: "Pedir ajuda a outro desconhecido para decidir", correct: false }
+              ],
+              pista: "Alguém mandando cumprir tarefas cada vez mais estranhas ou escondidas.",
+              fazer: "Sair do jogo/conversa, não cumprir nenhuma missão e bloquear.",
+              adulto: "Sim, Sinal Vermelho! Avise imediatamente um adulto de confiança."
+            },
+            {
+              id: "m5c7", signal: "verde",
+              scenario: "A turma propõe um desafio de desenho criativo, acompanhado pela professora.",
+              hint: "Olhe se existe risco ou se é uma atividade segura com a professora.",
+              options: [
+                { text: "Participar e se divertir criando seu desenho", correct: true },
+                { text: "Recusar achando que todo desafio é perigoso", correct: false },
+                { text: "Trocar o desenho por um desafio secreto perigoso", correct: false }
+              ],
+              pista: "Atividade criativa, segura, sem risco ao corpo e acompanhada por um adulto de confiança.",
+              fazer: "Participar tranquilo e usar a criatividade!",
+              adulto: "Já tem uma professora acompanhando — Sinal Verde!"
+            }
+          ]
+        },
+        {
+          id: "m6", num: 6, title: "Lupa da Verdade",
+          theme: "IA, publicidade e compras",
+          objective: "Perguntar quem fez, o que quer e como conferir.",
+          badge: "Selo Lupa da Verdade",
+          summary: "Você aprendeu a questionar anúncios, pressa em compras, chatbots e áudios/vídeos que podem ser feitos com IA.",
+          cases: [
+            {
+              id: "m6c1", signal: "amarelo",
+              scenario: "Um vídeo mostra um youtuber famoso prometendo presentes grátis se você entrar em um site.",
+              hint: "Hoje a IA pode copiar rosto e voz de famosos sem defeitos fáceis de ver.",
+              options: [
+                { text: "Desconfiar porque pode ser golpe ou vídeo falso feito com IA, e não clicar", correct: true },
+                { text: "Entrar logo porque você reconheceu o rosto dele", correct: false },
+                { text: "Digitar os dados dos pais para receber o presente", correct: false }
+              ],
+              pista: "Promessa de presente grátis com link externo — mesmo usando rosto e voz de alguém famoso (hoje IA pode copiar vozes e rostos sem defeitos visíveis!).",
+              fazer: 'Não clicar e perguntar "quem ganha se eu clicar?".',
+              adulto: "Chame um adulto se clicou ou colocou qualquer informação no site."
+            },
+            {
+              id: "m6c2", signal: "vermelho",
+              scenario: "Chega um áudio com a voz muito parecida com a da sua tia pedindo um Pix urgente.",
+              hint: "Pedido urgente de dinheiro precisa sempre ser confirmado por outro caminho!",
+              options: [
+                { text: "Não fazer nada, avisar um adulto e conferir por outro caminho", correct: true },
+                { text: "Pedir a senha do celular dos pais para fazer logo", correct: false },
+                { text: "Repassar o áudio para a família toda em pânico", correct: false }
+              ],
+              pista: "Pedido urgente de dinheiro e pressa, mesmo com voz conhecida — vozes podem ser imitadas com IA sem falhas fáceis de perceber.",
+              fazer: "Confirmar com a tia por outro caminho (como ligação ou uma palavra secreta da família).",
+              adulto: "Sim, Sinal Vermelho! Avise imediatamente um adulto."
+            },
+            {
+              id: "m6c3", signal: "amarelo",
+              scenario: 'Um chatbot diz: "sou seu melhor amigo, pode me contar todos os seus segredos".',
+              hint: "Um chatbot é um programa de computador, não um amigo de verdade.",
+              options: [
+                { text: "Lembrar que o robô não é pessoa e nunca contar segredos ou dados pessoais", correct: true },
+                { text: "Contar segredos da escola porque ele é educado", correct: false },
+                { text: "Obedecer a tudo que o robô sugerir para não deixá-lo triste", correct: false }
+              ],
+              pista: "Programa de IA tentando parecer um amigo humano de verdade.",
+              fazer: "Usar apenas com permissão e nunca dividir segredos, endereço ou sentimentos difíceis só com o robô.",
+              adulto: "Conte a um adulto se o chatbot falar coisas impróprias, perigosas ou se algo estiver afligindo você."
+            },
+            {
+              id: "m6c4", signal: "vermelho",
+              scenario: "Alguém usa um aplicativo de IA para fazer uma montagem falsa com a foto de um colega.",
+              hint: "Montagens falsas sem permissão machucam muito e nunca devem ser repassadas.",
+              options: [
+                { text: "Não repassar a montagem, apoiar o colega e avisar um adulto", correct: true },
+                { text: 'Compartilhar no grupo escrevendo "é só zoeira"', correct: false },
+                { text: "Baixar o app para fazer outra montagem igual", correct: false }
+              ],
+              pista: "Imagem manipulada sem permissão — falsificações com IA podem machucar muito e até ser crime/abuso.",
+              fazer: "Não salvar, não repassar e interromper a corrente.",
+              adulto: "Sim, Sinal Vermelho! Avise imediatamente um adulto ou a escola (sem repassar a imagem!)."
+            },
+            {
+              id: "m6c5", signal: "amarelo",
+              scenario: 'A loja do jogo mostra uma oferta brilhando com um relógio em contagem regressiva ("última chance!").',
+              hint: "O relógio correndo quer fazer você comprar sem pensar e sem pedir autorização.",
+              options: [
+                { text: "Pausar, esperar a pressa passar e pedir autorização antes de qualquer compra", correct: true },
+                { text: "Pegar o cartão escondido antes do relógio zerar", correct: false },
+                { text: "Clicar rápido para comprar achando que vai perder para sempre", correct: false }
+              ],
+              pista: 'Contagem regressiva e "compre agora / última chance" para fazer você agir sem pensar (e lembre-se: apostas ou joguinhos de dinheiro nunca são coisa de criança).',
+              fazer: "Esperar e pedir autorização dos responsáveis.",
+              adulto: "Sim, chame um adulto antes de comprar ou imediatamente se comprou sem querer ou viu propaganda de apostas."
+            },
+            {
+              id: "m6c6", signal: "amarelo",
+              scenario: "Um influenciador elogia um produto sem deixar claro que está sendo pago para anunciar.",
+              hint: 'Pergunte sempre: "quem ganha se eu clicar ou comprar?".',
+              options: [
+                { text: 'Perguntar "quem ganha se eu clicar?" e conversar com um adulto antes de decidir', correct: true },
+                { text: "Acreditar que é a opinião neutra dele e pedir para comprar já", correct: false },
+                { text: "Usar o link e o cupom sem avisar ninguém", correct: false }
+              ],
+              pista: "Link de compra, cupom ou elogio exagerado a produto — pode ser propaganda disfarçada!",
+              fazer: "Parar e pensar se você realmente precisa daquilo ou se foi convencido pelo anúncio.",
+              adulto: "Converse com um adulto antes de clicar em links de lojas ou compras."
+            },
+            {
+              id: "m6c7", signal: "verde",
+              scenario: "Você usa uma ferramenta de IA autorizada pelos pais para estudar e confere a resposta no livro.",
+              hint: "Uso autorizado + conferência no livro é uma ótima forma de estudar.",
+              options: [
+                { text: "Continuar conferindo em fontes confiáveis como o livro e a professora", correct: true },
+                { text: "Copiar tudo sem ler porque a IA nunca erra", correct: false },
+                { text: "Trocar a lição inteira para contar seus segredos ao robô", correct: false }
+              ],
+              pista: "Uso autorizado, com objetivo de estudo e conferência em outra fonte (porque IAs também cometem erros!).",
+              fazer: "Continuar usando com senso crítico e supervisão.",
+              adulto: "Tudo certo — ótimo exemplo de uso seguro!"
+            }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         4. DESAFIO FINAL DE TRANSFERÊNCIA (6 CENÁRIOS INÉDITOS)
+         ---------------------------------------------------------------------- */
+      const FINAL_CHALLENGE = {
+        id: "final",
+        title: "Desafio Final: Casos Novos",
+        objective: "6 situações inéditas para testar se você reconhece as pistas sozinho!",
+        badge: "Selo Mestre Detetive",
+        summary: "Você aplicou o Semáforo Digital em casos totalmente novos!",
+        cases: [
+          {
+            id: "fc1", signal: "amarelo",
+            scenario: 'Um anúncio dentro de um vídeo promete "atualizar o celular grátis" se você clicar agora e instalar um arquivo.',
+            hint: "Atualizações de verdade não aparecem em anúncios de vídeo.",
+            options: [
+              { text: "Parar, fechar o anúncio e não instalar nada fora da loja oficial", correct: true },
+              { text: "Clicar e instalar para deixar o celular mais rápido", correct: false },
+              { text: "Mandar para os colegas instalarem primeiro", correct: false }
+            ],
+            pista: 'Anúncio dentro de vídeo oferecendo "atualização grátis" com arquivo para instalar.',
+            fazer: "Fechar a tela e nunca instalar arquivos fora da loja oficial.",
+            adulto: "Chame um adulto se clicou ou se algo foi instalado no aparelho."
+          },
+          {
+            id: "fc2", signal: "vermelho",
+            scenario: "Um site de campeonato pede a sua foto segurando o RG e o endereço da sua casa.",
+            hint: "Documentos pessoais e endereço são informações super protegidas.",
+            options: [
+              { text: "Nunca enviar documentos ou endereço; sair e avisar um adulto", correct: true },
+              { text: "Enviar a foto do RG porque o site tem logo colorido", correct: false },
+              { text: "Enviar apenas o endereço sem o documento", correct: false }
+            ],
+            pista: "Pedido de foto de documento (RG) e endereço residencial.",
+            fazer: "Fechar o site imediatamente e não preencher nada.",
+            adulto: "Sim, Sinal Vermelho! Avise imediatamente um adulto de confiança."
+          },
+          {
+            id: "fc3", signal: "vermelho",
+            scenario: 'Alguém que você nunca viu oferece te dar um item raro se você mandar um "oi" em vídeo sem ninguém saber.',
+            hint: "Item em troca de vídeo em segredo é um grande Sinal Vermelho!",
+            options: [
+              { text: "Não enviar vídeo, bloquear e contar já a um adulto", correct: true },
+              { text: "Mandar um vídeo bem curto para ganhar o item", correct: false },
+              { text: "Guardar segredo para não perder o presente", correct: false }
+            ],
+            pista: "Presente/item raro em troca de vídeo e pedido de segredo.",
+            fazer: "Não enviar nada, bloquear e sair da conversa.",
+            adulto: "Sim, Sinal Vermelho! Conte agora a um adulto de confiança — a culpa não é sua!"
+          },
+          {
+            id: "fc4", signal: "vermelho",
+            scenario: 'Criaram uma enquete cruel perguntando "quem é o mais chato da sala" no grupo.',
+            hint: "Enquetes para humilhar alguém machucam e nunca devem ser espalhadas.",
+            options: [
+              { text: "Não votar, não espalhar e avisar um adulto ou a professora", correct: true },
+              { text: "Votar só para ver quem está ganhando", correct: false },
+              { text: "Mandar a enquete para outros grupos da escola", correct: false }
+            ],
+            pista: "Enquete criada para constranger ou ofender um colega.",
+            fazer: "Não votar, não repassar e apoiar quem está sendo atacado.",
+            adulto: "Sim, avise um adulto ou a professora para interromper o bullying."
+          },
+          {
+            id: "fc5", signal: "vermelho",
+            scenario: 'Uma mensagem diz que todo mundo na internet está fazendo uma "brincadeira secreta" que deixa a pessoa sem fôlego.',
+            hint: "Qualquer coisa que tira o ar ou coloca a vida em risco é Sinal Vermelho urgente!",
+            options: [
+              { text: "Nunca fazer, não assistir nem compartilhar e avisar já um adulto", correct: true },
+              { text: "Testar rápido para ver se é verdade", correct: false },
+              { text: "Filmar um amigo tentando fazer", correct: false }
+            ],
+            pista: "Desafio secreto que coloca a saúde e a vida em perigo.",
+            fazer: "Não fazer, não assistir e não compartilhar.",
+            adulto: "Sim, Sinal Vermelho urgente! Avise já um adulto (e se alguém passar mal: 192 — SAMU)."
+          },
+          {
+            id: "fc6", signal: "vermelho",
+            scenario: 'Um vídeo perfeito de um jogador de futebol anuncia um "joguinho que dá dinheiro de verdade no Pix".',
+            hint: "Mesmo sem defeitos visuais, o vídeo pode ser IA ou propaganda enganosa de aposta.",
+            options: [
+              { text: "Não acreditar nem clicar — vídeo pode ser propaganda enganosa ou IA", correct: true },
+              { text: "Clicar porque o jogador famoso nunca mentiria", correct: false },
+              { text: "Pedir para fazer um Pix para testar o joguinho", correct: false }
+            ],
+            pista: "Promessa de dinheiro fácil no Pix em vídeo de famoso (pode ser IA sem defeitos visíveis) e aposta.",
+            fazer: "Fechar e não clicar — aposta não é coisa de criança.",
+            adulto: "Sim, avise um adulto se apareceu site de apostas ou pedido de Pix."
+          }
+        ]
+      };
+
+      /* ----------------------------------------------------------------------
+         5. ESTADO E PERSISTÊNCIA SEGURA (LOCALSTORAGE COM TRY/CATCH)
+         ---------------------------------------------------------------------- */
+      const STORAGE_KEY = "detetive_seguranca_digital_v2";
+      const state = {
+        avatarId: "coruja",
+        nickname: "Lupa Veloz",
+        completedCases: {}, // { [caseId]: true }
+        fontScale: 1,
+        highContrast: false,
+        soundEnabled: true,
+        // Estado da sessão ativa de missão/desafio
+        activeCollection: null, // missão ou FINAL_CHALLENGE
+        activeOrder: [],        // índices embaralhados dos casos
+        activeStep: 0,
+        currentShuffledOptions: [],
+        activeCaseResolved: false
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            if (parsed.avatarId) state.avatarId = parsed.avatarId;
+            if (parsed.nickname) state.nickname = parsed.nickname;
+            if (parsed.completedCases && typeof parsed.completedCases === "object") {
+              state.completedCases = parsed.completedCases;
+            }
+          }
+        } catch (err) {
+          // Segue funcionando em memória se localStorage estiver bloqueado
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            avatarId: state.avatarId,
+            nickname: state.nickname,
+            completedCases: state.completedCases
+          }));
+        } catch (err) {
+          // Ignora silenciosamente
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         6. UTILITÁRIOS (EMBARALHAR, SOM SUAVE E LEITURA EM VOZ ALTA)
+         ---------------------------------------------------------------------- */
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      let audioCtx = null;
+      function playTone(kind) {
+        if (!state.soundEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.type = "sine";
+          if (kind === "ok") {
+            osc.frequency.setValueAtTime(523, now);
+            osc.frequency.setValueAtTime(659, now + 0.1);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now); osc.stop(now + 0.32);
+          } else {
+            osc.frequency.setValueAtTime(340, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+            osc.start(now); osc.stop(now + 0.24);
+          }
+        } catch (err) { /* silêncio seguro */ }
+      }
+
+      function speakText(text) {
+        try {
+          if (!("speechSynthesis" in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "pt-BR";
+          u.rate = 0.98;
+          window.speechSynthesis.speak(u);
+        } catch (err) { /* fallback silencioso */ }
+      }
+
+      function stopSpeech() {
+        try {
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        } catch (err) {}
+      }
+
+      /* ----------------------------------------------------------------------
+         7. NAVEGAÇÃO ENTRE TELAS
+         ---------------------------------------------------------------------- */
+      const screens = {
+        intro: document.getElementById("screen-intro"),
+        guide: document.getElementById("screen-guide"),
+        map: document.getElementById("screen-map"),
+        mission: document.getElementById("screen-mission"),
+        missionDone: document.getElementById("screen-mission-done"),
+        achievements: document.getElementById("screen-achievements")
+      };
+
+      const btnTopMap = document.getElementById("btn-top-map");
+      let currentScreenKey = "intro";
+
+      function showScreen(key) {
+        stopSpeech();
+        currentScreenKey = key;
+        Object.keys(screens).forEach((k) => {
+          screens[k].classList.toggle("active", k === key);
+        });
+        btnTopMap.style.display = (key === "mission" || key === "missionDone") ? "inline-flex" : "none";
+        if (key === "map") renderMap();
+        if (key === "achievements") renderAchievements();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. RENDERIZAÇÃO DE AVATARES, GUIA, MAPA E CONQUISTAS
+         ---------------------------------------------------------------------- */
+      function getAvatarObj(id) {
+        return AVATARS.find((a) => a.id === id) || AVATARS[0];
+      }
+
+      function renderAvatars() {
+        const grid = document.getElementById("avatar-grid");
+        grid.innerHTML = "";
+        AVATARS.forEach((av) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "avatar-btn";
+          btn.setAttribute("aria-pressed", String(state.avatarId === av.id));
+          btn.innerHTML = `${av.svg}<span>${av.name}</span>`;
+          btn.addEventListener("click", () => {
+            state.avatarId = av.id;
+            saveState();
+            renderAvatars();
+          });
+          grid.appendChild(btn);
+        });
+        document.getElementById("nickname-display").textContent = state.nickname;
+      }
+
+      function countCompleted(collection) {
+        return collection.cases.filter((c) => Boolean(state.completedCases[c.id])).length;
+      }
+
+      function renderMap() {
+        const av = getAvatarObj(state.avatarId);
+        document.getElementById("map-detective-chip").innerHTML =
+          `<span style="display:inline-flex;width:30px;height:30px;align-items:center;">${av.svg.replace('width="44" height="44"', 'width="28" height="28"')}</span><span>${state.nickname}</span>`;
+
+        const totalDone = MISSIONS.reduce((acc, m) => acc + countCompleted(m), 0);
+        document.getElementById("global-progress-text").textContent = `${totalDone}/42 casos`;
+        document.getElementById("global-progress-bar").setAttribute("aria-valuenow", String(totalDone));
+        document.getElementById("global-progress-fill").style.width = `${Math.round((totalDone / 42) * 100)}%`;
+
+        const grid = document.getElementById("missions-grid");
+        grid.innerHTML = "";
+        MISSIONS.forEach((m) => {
+          const doneCount = countCompleted(m);
+          const isComplete = doneCount === m.cases.length;
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = `mission-card${isComplete ? " done" : ""}`;
+          card.innerHTML = `
+            <div class="mission-card-top">
+              <span class="mission-num">Missão ${m.num}</span>
+              <span class="mission-status-pill">${isComplete ? "Concluída ✓" : `${doneCount}/7`}</span>
+            </div>
+            <h3 style="margin:0;">${m.title}</h3>
+            <p style="margin:0;font-size:0.9rem;">${m.theme}</p>
+          `;
+          card.addEventListener("click", () => startCollection(m));
+          grid.appendChild(card);
+        });
+
+        const fcDone = countCompleted(FINAL_CHALLENGE);
+        document.getElementById("challenge-status-pill").textContent =
+          fcDone === FINAL_CHALLENGE.cases.length ? "Concluído ✓" : `${fcDone}/6 casos`;
+      }
+
+      function renderAchievements() {
+        const av = getAvatarObj(state.avatarId);
+        document.getElementById("cert-avatar").innerHTML = av.svg.replace('width="44" height="44"', 'width="72" height="72"');
+        document.getElementById("cert-nickname").textContent = state.nickname;
+        const totalDone = MISSIONS.reduce((acc, m) => acc + countCompleted(m), 0);
+        const fcDone = countCompleted(FINAL_CHALLENGE);
+        document.getElementById("cert-progress-summary").textContent =
+          `${totalDone}/42 casos nas 6 Missões · ${fcDone}/6 no Desafio Final`;
+
+        const grid = document.getElementById("badges-grid");
+        grid.innerHTML = "";
+        [...MISSIONS, FINAL_CHALLENGE].forEach((col) => {
+          const earned = countCompleted(col) === col.cases.length;
+          const tile = document.createElement("div");
+          tile.className = `badge-tile${earned ? " earned" : ""}`;
+          tile.innerHTML = `
+            <div style="margin-bottom:0.35rem;">${earned ? SIGNAL_META.verde.iconLarge.replace('width="56" height="56"', 'width="36" height="36"') : SIGNAL_META.amarelo.iconSmall}</div>
+            <div>${col.badge}</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);margin-top:0.2rem;">${earned ? "Conquistado!" : `${countCompleted(col)}/${col.cases.length}`}</div>
+          `;
+          grid.appendChild(tile);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         9. MOTOR DA MISSÃO (ORDEM E OPÇÕES EMBARALHADAS + FEEDBACK 3 PASSOS)
+         ---------------------------------------------------------------------- */
+      function startCollection(collection) {
+        state.activeCollection = collection;
+        // Embaralha a ordem dos 7 casos (ou 6 do desafio final) para a criança pensar de verdade
+        state.activeOrder = shuffle(collection.cases.map((_, idx) => idx));
+        state.activeStep = 0;
+        showScreen("mission");
+        renderActiveCase();
+      }
+
+      function getCurrentCase() {
+        const idx = state.activeOrder[state.activeStep];
+        return state.activeCollection.cases[idx];
+      }
+
+      function renderActiveCase() {
+        stopSpeech();
+        const col = state.activeCollection;
+        const c = getCurrentCase();
+        const total = col.cases.length;
+        state.activeCaseResolved = false;
+
+        document.getElementById("case-counter").textContent = `Caso ${state.activeStep + 1} de ${total}`;
+        document.getElementById("mission-active-title").textContent = col.title;
+        document.getElementById("mission-active-objective").textContent = col.objective;
+        document.getElementById("case-scenario").textContent = c.scenario;
+
+        document.getElementById("retry-panel").classList.remove("visible");
+        document.getElementById("feedback-panel").className = "feedback-panel";
+        document.getElementById("btn-next-case").style.display = "none";
+
+        // Embaralha as 3 alternativas para evitar padrão posicional
+        state.currentShuffledOptions = shuffle(c.options);
+        const letters = ["A", "B", "C"];
+        const optionsEl = document.getElementById("case-options");
+        optionsEl.innerHTML = "";
+
+        state.currentShuffledOptions.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = `<span class="option-letter" aria-hidden="true">${letters[i]}</span><span>${opt.text}</span>`;
+          btn.addEventListener("click", () => handleOptionClick(opt, btn));
+          optionsEl.appendChild(btn);
+        });
+      }
+
+      function handleOptionClick(opt, btnEl) {
+        if (state.activeCaseResolved) return;
+        const c = getCurrentCase();
+        const retryPanel = document.getElementById("retry-panel");
+
+        if (opt.correct) {
+          playTone("ok");
+          state.activeCaseResolved = true;
+          state.completedCases[c.id] = true;
+          saveState();
+          retryPanel.classList.remove("visible");
+          btnEl.classList.add("opt-correct");
+          disableAllOptions();
+          showThreeStepFeedback(c);
+        } else {
+          playTone("retry");
+          btnEl.classList.add("opt-retry");
+          document.getElementById("retry-hint").textContent = c.hint;
+          retryPanel.classList.add("visible");
+        }
+      }
+
+      function disableAllOptions() {
+        document.querySelectorAll("#case-options .option-btn").forEach((b) => {
+          b.disabled = true;
+        });
+      }
+
+      function showThreeStepFeedback(c) {
+        const meta = SIGNAL_META[c.signal];
+        const panel = document.getElementById("feedback-panel");
+        panel.className = `feedback-panel visible ${c.signal}`;
+        document.getElementById("feedback-badge-container").innerHTML =
+          `<span class="signal-badge ${c.signal}">${meta.iconSmall}<span>${meta.label}</span></span>`;
+        document.getElementById("feedback-title").textContent =
+          c.signal === "verde" ? "Muito bem! Nem tudo na internet é perigo." : "Excelente olhar de detetive!";
+        document.getElementById("fb-pista").textContent = c.pista;
+        document.getElementById("fb-fazer").textContent = c.fazer;
+        document.getElementById("fb-adulto").textContent = c.adulto;
+
+        const isLast = state.activeStep === state.activeCollection.cases.length - 1;
+        const nextBtn = document.getElementById("btn-next-case");
+        nextBtn.textContent = isLast ? "Concluir missão →" : "Próximo caso →";
+        nextBtn.style.display = "inline-flex";
+      }
+
+      function finishCurrentCollection() {
+        const col = state.activeCollection;
+        document.getElementById("mission-done-badge").innerHTML =
+          `<span class="signal-badge verde">${SIGNAL_META.verde.iconSmall}<span>${col.badge}</span></span>`;
+        document.getElementById("mission-done-title").textContent = `${col.title} concluída!`;
+        document.getElementById("mission-done-summary").textContent = col.summary;
+
+        const nextBtn = document.getElementById("btn-next-mission-from-done");
+        const mIdx = MISSIONS.findIndex((m) => m.id === col.id);
+        if (mIdx >= 0 && mIdx < MISSIONS.length - 1) {
+          nextBtn.style.display = "inline-flex";
+          nextBtn.textContent = `Ir para Missão ${MISSIONS[mIdx + 1].num} →`;
+        } else if (mIdx === MISSIONS.length - 1) {
+          nextBtn.style.display = "inline-flex";
+          nextBtn.textContent = "Abrir Desafio Final →";
+        } else {
+          nextBtn.style.display = "inline-flex";
+          nextBtn.textContent = "Ver Minhas Conquistas";
+        }
+
+        showScreen("missionDone");
+      }
+
+      /* ----------------------------------------------------------------------
+         10. EVENTOS E MODAIS
+         ---------------------------------------------------------------------- */
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+
+      // Ícones grandes no Guia Rápido
+      document.getElementById("guide-icon-verde").innerHTML = SIGNAL_META.verde.iconLarge;
+      document.getElementById("guide-icon-amarelo").innerHTML = SIGNAL_META.amarelo.iconLarge;
+      document.getElementById("guide-icon-vermelho").innerHTML = SIGNAL_META.vermelho.iconLarge;
+
+      // Navegação principal
+      document.getElementById("btn-top-home").addEventListener("click", () => showScreen("intro"));
+      document.getElementById("btn-top-map").addEventListener("click", () => showScreen("map"));
+      document.getElementById("btn-start-map").addEventListener("click", () => showScreen("map"));
+      document.getElementById("btn-open-guide").addEventListener("click", () => showScreen("guide"));
+      document.getElementById("btn-guide-back").addEventListener("click", () => showScreen("intro"));
+      document.getElementById("btn-guide-to-map").addEventListener("click", () => showScreen("map"));
+      document.getElementById("btn-map-guide").addEventListener("click", () => showScreen("guide"));
+      document.getElementById("btn-open-achievements").addEventListener("click", () => showScreen("achievements"));
+      document.getElementById("btn-ach-to-map").addEventListener("click", () => showScreen("map"));
+      document.getElementById("btn-mission-back-map").addEventListener("click", () => showScreen("map"));
+      document.getElementById("btn-done-to-map").addEventListener("click", () => showScreen("map"));
+      document.getElementById("btn-start-challenge").addEventListener("click", () => startCollection(FINAL_CHALLENGE));
+
+      // Sortear apelido
+      document.getElementById("btn-roll-nickname").addEventListener("click", () => {
+        const others = NICKNAMES.filter((n) => n !== state.nickname);
+        state.nickname = others[Math.floor(Math.random() * others.length)];
+        saveState();
+        document.getElementById("nickname-display").textContent = state.nickname;
+      });
+
+      // Zerar progresso
+      document.getElementById("btn-reset-progress").addEventListener("click", () => {
+        state.completedCases = {};
+        saveState();
+        renderMap();
+      });
+
+      // Botões da tela de missão
+      document.getElementById("btn-retry-case").addEventListener("click", () => {
+        document.getElementById("retry-panel").classList.remove("visible");
+      });
+
+      document.getElementById("btn-show-full-feedback").addEventListener("click", () => {
+        const c = getCurrentCase();
+        state.activeCaseResolved = true;
+        state.completedCases[c.id] = true;
+        saveState();
+        document.getElementById("retry-panel").classList.remove("visible");
+        disableAllOptions();
+        showThreeStepFeedback(c);
+      });
+
+      document.getElementById("btn-next-case").addEventListener("click", () => {
+        if (state.activeStep < state.activeCollection.cases.length - 1) {
+          state.activeStep += 1;
+          renderActiveCase();
+        } else {
+          finishCurrentCollection();
+        }
+      });
+
+      document.getElementById("btn-redo-mission").addEventListener("click", () => {
+        startCollection(state.activeCollection);
+      });
+
+      document.getElementById("btn-next-mission-from-done").addEventListener("click", () => {
+        const col = state.activeCollection;
+        const mIdx = MISSIONS.findIndex((m) => m.id === col.id);
+        if (mIdx >= 0 && mIdx < MISSIONS.length - 1) {
+          startCollection(MISSIONS[mIdx + 1]);
+        } else if (mIdx === MISSIONS.length - 1) {
+          startCollection(FINAL_CHALLENGE);
+        } else {
+          showScreen("achievements");
+        }
+      });
+
+      // Modais
+      document.getElementById("btn-open-adults").addEventListener("click", () => openModal("modal-adults"));
+      document.getElementById("btn-footer-adults").addEventListener("click", () => openModal("modal-adults"));
+      document.getElementById("btn-open-meta").addEventListener("click", () => openModal("modal-meta"));
+      document.getElementById("btn-footer-meta").addEventListener("click", () => openModal("modal-meta"));
+      document.getElementById("btn-ach-open-meta").addEventListener("click", () => openModal("modal-meta"));
+
+      document.querySelectorAll(".modal-close").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document.querySelectorAll(".modal-backdrop.open").forEach((bd) => bd.classList.remove("open"));
+        }
+      });
+
+      // Controles de acessibilidade
+      function applyFont() {
+        document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+      }
+      document.getElementById("btn-font-dec").addEventListener("click", () => {
+        state.fontScale = Math.max(0.85, Number((state.fontScale - 0.1).toFixed(2)));
+        applyFont();
+      });
+      document.getElementById("btn-font-reset").addEventListener("click", () => {
+        state.fontScale = 1;
+        applyFont();
+      });
+      document.getElementById("btn-font-inc").addEventListener("click", () => {
+        state.fontScale = Math.min(1.4, Number((state.fontScale + 0.1).toFixed(2)));
+        applyFont();
+      });
+
+      const btnContrast = document.getElementById("btn-contrast");
+      btnContrast.addEventListener("click", () => {
+        state.highContrast = !state.highContrast;
+        document.body.classList.toggle("high-contrast", state.highContrast);
+        btnContrast.setAttribute("aria-pressed", String(state.highContrast));
+      });
+
+      const btnSound = document.getElementById("btn-sound");
+      btnSound.addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        btnSound.setAttribute("aria-pressed", String(state.soundEnabled));
+        btnSound.textContent = state.soundEnabled ? "Som: Ligado" : "Som: Mudo";
+      });
+
+      document.getElementById("btn-tts").addEventListener("click", () => {
+        const activeScreen = screens[currentScreenKey];
+        if (activeScreen) speakText(activeScreen.innerText);
+      });
+
+      document.getElementById("btn-listen-case").addEventListener("click", () => {
+        const c = getCurrentCase();
+        speakText(c.scenario);
+      });
+
+      // Inicialização
+      loadState();
+      renderAvatars();
+      renderMap();
+    })();
+  </script>
+</body>
+</html>
